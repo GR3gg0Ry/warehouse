@@ -1,0 +1,14 @@
+{
+  "name": "warehouse-orders-postgres",
+  "version": "1.0.0",
+  "description": "Система формирования заказов склада на Node.js и PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

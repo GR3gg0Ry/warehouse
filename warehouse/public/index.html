@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Склад — управление заказами</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ СОТРУДНИКА</div>
+      <h1>Управление заказами</h1>
+    </div>
+    <div class="date-panel">
+      <span class="muted">Текущая дата</span>
+      <strong id="currentDate">—</strong>
+      <button id="advanceDayBtn" class="button button-light">Следующий день →</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="main-column">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ОБРАБОТКА ЗАКАЗОВ</div>
+          <h2>Список заказов</h2>
+        </div>
+        <button id="addOrderBtn" class="button button-primary">＋ Новый заказ</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+      <div id="emptyOrders" class="empty hidden">
+        <div class="empty-icon">▤</div>
+        <strong>Заказов пока нет</strong>
+        <span>Создайте первый заказ, чтобы начать работу.</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="section-heading compact">
+        <div>
+          <div class="eyebrow">СКЛАДСКОЙ УЧЁТ</div>
+          <h2>Остатки товаров</h2>
+        </div>
+      </div>
+      <div class="inventory-summary">
+        <span>Номенклатура</span>
+        <strong id="productCount">0 товаров</strong>
+      </div>
+      <div id="inventoryList" class="inventory-list"></div>
+      <div class="legend">
+        <span><i class="dot green"></i> Достаточно</span>
+        <span><i class="dot orange"></i> Мало в наличии</span>
+      </div>
+    </aside>
+  </main>
+
+  <div id="orderModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><div class="eyebrow">КАРТОЧКА ЗАКАЗА</div><h2 id="orderModalTitle">Новый заказ</h2></div>
+        <button class="icon-button" data-close="orderModal">×</button>
+      </div>
+      <form id="orderForm">
+        <input type="hidden" id="orderId">
+        <label>ФИО заказчика<input id="customerName" required maxlength="250" placeholder="Например, Иванов Иван Иванович"></label>
+        <label>Дата заказа<input id="orderDate" type="date" required></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="orderModal">Отмена</button>
+          <button class="button button-primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="itemModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><div class="eyebrow">СОСТАВ ЗАКАЗА</div><h2 id="itemModalTitle">Добавить позицию</h2></div>
+        <button class="icon-button" data-close="itemModal">×</button>
+      </div>
+      <form id="itemForm">
+        <input type="hidden" id="itemId">
+        <input type="hidden" id="itemOrderId">
+        <label>Товар<select id="itemProduct" required></select></label>
+        <div id="availableHint" class="hint"></div>
+        <label>Количество, шт.<input id="itemQuantity" type="number" min="1" step="1" required value="1"></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="itemModal">Отмена</button>
+          <button class="button button-primary" type="submit">Сохранить позицию</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="moveModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><div class="eyebrow">ПЕРЕМЕЩЕНИЕ ПОЗИЦИИ</div><h2>Выберите заказ</h2></div>
+        <button class="icon-button" data-close="moveModal">×</button>
+      </div>
+      <form id="moveForm">
+        <input type="hidden" id="moveItemId">
+        <label>Целевой заказ<select id="targetOrder" required></select></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="moveModal">Отмена</button>
+          <button class="button button-primary" type="submit">Переместить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
